@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost keyboard</title>
+<link rel="icon" href="data:,">
+<style>
+    :root { --line: #d0d7de; --faded: #959da5; --accent: #2456d6; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f2328; background: #f6f8fa; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    h2 { margin: 28px 0 4px; font-size: 16px; }
+    p { margin: 0 0 12px; }
+    .small { font-size: 14px; color: #59636e; }
+    .faded { color: var(--faded); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    button { padding: 8px 14px; font: inherit; font-size: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    button.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+    button:disabled { opacity: .45; cursor: default; }
+
+    /* The text box and its mirror must lay out text identically. */
+    .editor { position: relative; background: #fff; border-radius: 8px; }
+    .editor pre, .editor textarea, #header {
+        box-sizing: border-box; margin: 0; padding: 12px;
+        border: 1px solid var(--line); border-radius: 8px;
+        font: 16px/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: normal; tab-size: 4;
+        white-space: pre-wrap; overflow-wrap: break-word;
+    }
+    .editor pre { min-height: 100px; color: transparent; }
+    .editor pre span { color: var(--faded); }
+    .editor textarea { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; resize: none; color: inherit; background: transparent; }
+    @supports (-webkit-touch-callout: none) { .editor pre { padding-left: 15px; padding-right: 15px; } }
+
+    #header { width: 100%; font-size: 13px; }
+    ul { padding: 0; margin: 0 0 12px; list-style: none; }
+    li { display: flex; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    li b { min-width: 24px; text-align: right; }
+    li code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+    <h1>Ghost keyboard</h1>
+    <p>The <span class="faded">faded text</span> is a guess at what you're about to type.
+       Press <b>Tab</b> to keep it, or keep typing to ignore it.</p>
+
+    <div class="row">
+        <button type="button" id="sentence">Try a sentence</button>
+        <button type="button" id="code">Try some code</button>
+    </div>
+
+    <div class="editor">
+        <pre id="mirror" aria-hidden="true"></pre>
+        <textarea id="input" aria-label="Type here" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+    </div>
+
+    <div class="row">
+        <button type="button" id="keep" class="primary">Keep the faded text (same as Tab)</button>
+    </div>
+
+    <section id="headerBox" hidden>
+        <h2>It also reads this file: myclass.h</h2>
+        <textarea id="header" rows="12" aria-label="myclass.h" spellcheck="false"></textarea>
+    </section>
+
+    <h2>What it remembers</h2>
+    <p class="small">Each time you keep a guess, its number goes up by one. Higher numbers get guessed first.</p>
+    <ul id="memory"></ul>
+    <button type="button" id="forget">Forget everything</button>
+
+    <p class="small" style="margin-top: 20px">Guesses come from the text on this page and what you've kept before. No cloud AI is connected.</p>
+</main>
+<script src="ghost.js"></script>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
